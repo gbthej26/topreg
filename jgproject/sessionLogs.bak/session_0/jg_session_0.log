@@ -1,0 +1,443 @@
+# ----------------------------------------
+# JasperGold Version Info
+# tool      : JasperGold 2019.12
+# platform  : Linux 3.10.0-1160.66.1.el7.x86_64
+# version   : 2019.12p002 64 bits
+# build date: 2020.02.27 18:30:54 PST
+# ----------------------------------------
+# started   : 2026-08-12 00:01:00 IST
+# hostname  : compute-srv4.eda.atme.in.eda.atme.in
+# pid       : 62922
+# arguments : '-label' 'session_0' '-console' '//127.0.0.1:36681' '-style' 'windows' '-data' 'AQAAADx/////AAAAAAAAA3oBAAAAEABMAE0AUgBFAE0ATwBWAEUAAAAAAAAB4A==' '-proj' '/home/vvtrainee43/Desktop/cdc2final/jgproject/sessionLogs/session_0' '-init' '-hidden' '/home/vvtrainee43/Desktop/cdc2final/jgproject/.tmp/.initCmds.tcl' 'clk_rst.tcl'
+
+Any disclosure about the Cadence Design Systems software or its use
+model to any third party violates the written Non-Disclosure Agreement
+between Cadence Design Systems, Inc. and the customer.
+
+THIS SOFTWARE CONTAINS CONFIDENTIAL INFORMATION AND TRADE SECRETS OF
+CADENCE DESIGN SYSTEMS, INC. USE, DISCLOSURE, OR REPRODUCTION IS
+PROHIBITED WITHOUT THE PRIOR EXPRESS WRITTEN PERMISSION OF CADENCE
+DESIGN SYSTEMS, INC.
+
+Copyright (C) 2000-2020 Cadence Design Systems, Inc. All Rights
+Reserved.  Unpublished -- rights reserved under the copyright laws of
+the United States.
+
+This product includes software developed by others and redistributed
+according to license agreement. See doc/third_party_readme.txt for
+further details.
+
+RESTRICTED RIGHTS LEGEND
+
+Use, duplication, or disclosure by the Government is subject to
+restrictions as set forth in subparagraph (c) (1) (ii) of the Rights in
+Technical Data and Computer Software clause at DFARS 252.227-7013 or
+subparagraphs (c) (1) and (2) of Commercial Computer Software -- Restricted
+Rights at 48 CFR 52.227-19, as applicable.
+
+
+                          Cadence Design Systems, Inc. 
+                          2655 Seely Avenue
+                          San Jose, CA 95134
+                          Phone: 408.943.1234
+
+For technical assistance visit http://support.cadence.com.
+
+JasperGold Apps Analysis Session - /home/vvtrainee43/Desktop/cdc2final/jgproject/sessionLogs/session_0
+
+/home/vvtrainee43/Desktop/cdc2final/jgproject/jg.log
+INFO: successfully checked out licenses "jasper_pint" and "jasper_papp".
+INFO: reading configuration file "/home/vvtrainee43/.config/jasper/jaspergold.conf".
+% # ==========================================================
+% # TOP REGISTER CDC - JASPERGOLD TCL
+% # ==========================================================
+% 
+% 
+% # ==========================================================
+% # 1. CLEAR PREVIOUS DESIGN
+% # ==========================================================
+% 
+% clear -all
+INFO (IPF121): Cleared environment completely for new design analysis.
+% 
+% set_elaborate_single_run_mode off
+% 
+% 
+% # ==========================================================
+% # 2. ENABLE CDC RULES
+% # ==========================================================
+% 
+% config_rtlds -rule -enable \
+-category {CDC_CONFIGURATION CDC_SYNCHRONIZATION CDC_CONVERGENCE}
+% 
+% config_rtlds -rule -disable \
+-category {RST_SYNCHRONIZATION HIER_CONSISTENCY}
+% 
+% 
+% # ==========================================================
+% # 3. ANALYZE RTL
+% #
+% # IMPORTANT:
+% # async_fifo.sv MUST be analyzed because
+% # top_register_cdc instantiates async_fifo.
+% # ==========================================================
+% 
+% analyze -sv top_register.sv
+[-- (VERI-1482)] Analyzing Verilog file '/tools/cadence_march2021/jasper_2019.12/lib/verilog/packages/std/std.sv' into library 'std'
+[-- (VERI-1482)] Analyzing Verilog file 'top_register.sv'
+% analyze -sv top_cdc_ndff.sv
+[-- (VERI-1482)] Analyzing Verilog file 'top_cdc_ndff.sv'
+% analyze -sv top_cdc_pulse_sync.sv
+[-- (VERI-1482)] Analyzing Verilog file 'top_cdc_pulse_sync.sv'
+% analyze -sv top_asynff.sv
+[-- (VERI-1482)] Analyzing Verilog file 'top_asynff.sv'
+% analyze -sv top_register_cdc.sv
+[-- (VERI-1482)] Analyzing Verilog file 'top_register_cdc.sv'
+% 
+% 
+% # ==========================================================
+% # 4. ELABORATE
+% # ==========================================================
+% 
+% elaborate -top top_register_cdc
+INFO (ISW003): Top module name is "top_register_cdc".
+[INFO (HIER-8002)] top_register_cdc.sv(2330): Disabling old hierarchical reference handler
+[INFO (VERI-1018)] top_register_cdc.sv(1734): compiling module 'top_register_cdc'
+[INFO (VERI-1018)] top_cdc_pulse_sync.sv(1): compiling module 'cdc_pulse_sync'
+[INFO (VERI-1018)] top_cdc_ndff.sv(1): compiling module 'cdc_ndff'
+[INFO (VERI-1018)] top_asynff.sv(734): compiling module 'async_fifo:(DATA_WIDTH=34)'
+[INFO (VERI-1018)] top_asynff.sv(734): compiling module 'async_fifo'
+[INFO (VERI-1018)] top_register.sv(1): compiling module 'top_register'
+INFO (INL003): Clearing all state information (assumes, stopats, and so forth).
+top_register_cdc
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 5. CLOCKS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % clock sys_clk
+[<embedded>] % clock pclk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 6. RESET
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % reset -expression {!presetn} {!(sys_rst_n)};
+INFO (IPM031): Clearing proof results of all properties.
+INFO (IRS006): Current reset condition is "sys_rst_n presetn".
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 7. ASYNC FIFO SCHEME
+[<embedded>] % #
+[<embedded>] % # MUST BE CONFIGURED BEFORE CDC FIND/CHECK PHASES
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -scheme -add FIFO \
+-module async_fifo \
+-map {
+    {Rdata  rd_data}
+    {Rempty empty}
+    {Rinc   rd_en}
+    {Rptr   rd_ptr_gray}
+    {Wdata  wr_data}
+    {Wfull  full}
+    {Winc   wr_en}
+    {Wptr   wr_ptr_gray}
+}
+async_fifo
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 8. GRAY CODE CONFIGURATION
+[<embedded>] % #
+[<embedded>] % # MUST BE DONE DURING SETUP DESIGN
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % # ADDRESS ERROR FIFO
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % 
+[<embedded>] % check_cdc -signal_config -add_gray_code \
+{{u_addr_error_fifo.wr_ptr_gray}}
+u_addr_error_fifo.wr_ptr_gray
+[<embedded>] % 
+[<embedded>] % check_cdc -signal_config -add_gray_code \
+{{u_addr_error_fifo.rd_ptr_gray}}
+u_addr_error_fifo.rd_ptr_gray
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % # INSTRUCTION ERROR PC FIFO
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % 
+[<embedded>] % check_cdc -signal_config -add_gray_code \
+{{u_instr_error_pc_fifo.wr_ptr_gray}}
+u_instr_error_pc_fifo.wr_ptr_gray
+[<embedded>] % 
+[<embedded>] % check_cdc -signal_config -add_gray_code \
+{{u_instr_error_pc_fifo.rd_ptr_gray}}
+u_instr_error_pc_fifo.rd_ptr_gray
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 9. INITIALIZE CDC
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -init
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 10. APB INPUT CLOCK DOMAIN
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port paddr \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port psel \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port penable \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port pwrite \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port pwdata \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 11. APB OUTPUT CLOCK DOMAIN
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port prdata \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port pready \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port pslverr \
+-clock_signal pclk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 12. SYS_CLK DOMAIN INPUTS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % # MMU PULSE INPUTS
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port ptw_timeout_event \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port instr_page_fault \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port mem_page_fault \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % # MMU PERMISSION INPUTS
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port instr_permission_fault \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port read_permission_fault \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port write_permission_fault \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % # ADDRESS ERROR INPUTS
+[<embedded>] % # ----------------------------------------------------------
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port mem_addr_decode_error \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port mem_addr_read_slverr \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port mem_addr_write_slverr \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port instr_mem_addr_decode_error \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port addr_error \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain \
+-port captured_instr_error_pc \
+-clock_signal sys_clk
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 13. FIND CLOCK DOMAINS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -clock_domain -find
+INFO (IRS029): Starting reset analysis: phase 1 of 4.
+INFO (IRS030): Running reset analysis: phase 2 of 4.
+INFO (IRS031): Running reset analysis: phase 3 of 4.
+INFO (IRS020): Starting the reset analysis simulation with a limit of 100 iterations (phase 4 of 4).
+INFO (IRS024): Reset iterations 0 to 4 analyzed.
+INFO (IRS018): Reset analysis simulation executed for 3 iterations. Assigned values for 239 of 503 design flops, 0 of 0 design latches, 85 of 85 internal elements.
+INFO (IRS039): Reset analysis complete.
+INFO (ICDC019): 00:00:01 Getting information from clock API (step 1 of 1).
+INFO (IGPH001): Creating Graph (10% completed).
+INFO (IGPH001): Creating Graph (20% completed).
+INFO (IGPH001): Creating Graph (30% completed).
+INFO (IGPH001): Creating Graph (40% completed).
+INFO (IGPH001): Creating Graph (50% completed).
+INFO (IGPH001): Creating Graph (60% completed).
+INFO (IGPH001): Creating Graph (70% completed).
+INFO (IGPH001): Creating Graph (80% completed).
+INFO (IGPH001): Creating Graph (90% completed).
+INFO (IGPH001): Creating Graph (100% completed).
+INFO (IGPH001): Filtering Graph (100% completed).
+INFO (ICDC019): 00:00:01 Finding design clocks (step 1 of 1).
+INFO (ICDC019): 00:00:01 Add flop units (step 1 of 1).
+INFO (ICDC019): 00:00:01 Apply clock sense (step 1 of 1).
+INFO (ICDC019): 00:00:01 Creating clock domains (step 1 of 1).
+INFO (ICDC019): 00:00:01 Handle muxed clocks (step 1 of 1).
+INFO (ICDC019): 00:00:01 Update units status (step 1 of 1).
+INFO (ICDC019): 00:00:01 Update Clock domains status (step 1 of 1).
+INFO (ICDC019): 00:00:01 Adding parent relationships for abstracted clocks (step 1 of 1).
+INFO (ICDC019): 00:00:01 Aggressive Analysis (step 1 of 1).
+INFO (ICDC019): 00:00:01 Add clock related violations (step 1 of 1).
+INFO (ICDC019): 00:00:01 Add integration violations (step 1 of 1).
+INFO (ICDC019): 00:00:01 Add reset signals (step 1 of 1).
+INFO (ICDC019): 00:00:01 Adding Hierarchy Waiver (step 1 of 1).
+Clock Domains Found: 2
+2
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 14. FIND CDC PAIRS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -pair -find
+INFO (ICDC020): 00:00:01 CDC Pairs Detection (10% completed).
+INFO (ICDC020): 00:00:01 CDC Pairs Detection (20% completed).
+INFO (ICDC020): 00:00:01 CDC Pairs Detection (30% completed).
+CDC Pairs Found: 18
+18
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 15. FIND CDC SCHEMES
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -scheme -find
+INFO (ICDC019): 00:00:01 Finding user-defined schemes (step 1 of 3).
+INFO (ICDC019): 00:00:01 Finding external synchronizers (step 2 of 3).
+INFO (ICDC019): 00:00:01 Finding automatic schemes (step 3 of 3).
+INFO (ICDC019): 00:00:01   Finding FIFO schemes (step 1 of 7).
+INFO (ICDC019): 00:00:01   Finding Pulse And Edge schemes (step 2 of 7).
+INFO (ICDC019): 00:00:01     Pulse and Edge schemes detection (step 1 of 2).
+INFO (ICDC020): 00:00:01       Pulse and Edge schemes detection (100% completed).
+INFO (ICDC019): 00:00:01     Pulse and Edge schemes detection (step 2 of 2).
+INFO (ICDC019): 00:00:01   Finding NDFF with 'allow control neighbor' false and 'allow fanout' false (step 3 of 7).
+INFO (ICDC020): 00:00:01     NDFF schemes detection (100% completed).
+INFO (ICDC019): 00:00:01   Finding Composite schemes (step 4 of 7).
+INFO (ICDC019): 00:00:01     Finding Handshake schemes (step 1 of 5).
+INFO (ICDC019): 00:00:01     Finding Glitch Protector schemes (step 2 of 5).
+INFO (ICDC019): 00:00:01     Finding Composite Mux schemes (step 3 of 5).
+INFO (ICDC019): 00:00:01     Finding Sync Enabler schemes (step 4 of 5).
+INFO (ICDC019): 00:00:01     Finding Aggressive Control Sync schemes (step 5 of 5).
+INFO (ICDC019): 00:00:01   Finding NDFF with 'allow control neighbor' false and 'allow fanout' true (step 5 of 7).
+INFO (ICDC019): 00:00:01   Finding Composite schemes (step 6 of 7).
+INFO (ICDC019): 00:00:01     Finding Handshake schemes (step 1 of 5).
+INFO (ICDC019): 00:00:01     Finding Glitch Protector schemes (step 2 of 5).
+INFO (ICDC019): 00:00:01     Finding Composite Mux schemes (step 3 of 5).
+INFO (ICDC019): 00:00:01     Finding Sync Enabler schemes (step 4 of 5).
+INFO (ICDC019): 00:00:01     Finding Aggressive Control Sync schemes (step 5 of 5).
+INFO (ICDC019): 00:00:01   Finding NDFF with 'allow control neighbor' true and 'allow fanout' true (step 7 of 7).
+CDC Schemes Found: 8
+8
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 16. FIND CDC GROUPS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -group -find
+INFO (ICDC019): 00:00:01 Finding convergences (step 1 of 3).
+INFO (ICDC019): 00:00:01 Finding glitches (step 2 of 3).
+INFO (ICDC020): 00:00:01   Glitches detection (10% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (20% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (30% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (40% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (50% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (60% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (70% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (80% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (90% completed).
+INFO (ICDC020): 00:00:01   Glitches detection (100% completed).
+INFO (ICDC019): 00:00:01 Finding mux convergences (step 3 of 3).
+6
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 17. PROTOCOL CHECK
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -protocol_check -generate
+CDC_u_addr_error_fifo.rd_data_no_write_on_full CDC_u_addr_error_fifo.rd_data_no_read_on_empty CDC_u_addr_error_fifo.rd_data_wptr_gray_coded CDC_u_addr_error_fifo.rd_data_rptr_gray_coded CDC_u_addr_error_fifo.rd_data_wptr_stable CDC_u_addr_error_fifo.rd_data_rptr_stable CDC_u_instr_error_pc_fifo.rd_data_no_write_on_full CDC_u_instr_error_pc_fifo.rd_data_no_read_on_empty CDC_u_instr_error_pc_fifo.rd_data_wptr_gray_coded CDC_u_instr_error_pc_fifo.rd_data_rptr_gray_coded CDC_u_instr_error_pc_fifo.rd_data_wptr_stable CDC_u_instr_error_pc_fifo.rd_data_rptr_stable CDC_u_ptw_timeout_event.pulse_out_input_pulse_single_cycle CDC_u_ptw_timeout_event.pulse_out_output_pulse_single_cycle CDC_u_ptw_timeout_event.pulse_out_pulse_toggle_circuit CDC_u_ptw_timeout_event.pulse_out_data_stable CDC_u_instr_page_fault.pulse_out_input_pulse_single_cycle CDC_u_instr_page_fault.pulse_out_output_pulse_single_cycle CDC_u_instr_page_fault.pulse_out_pulse_toggle_circuit CDC_u_instr_page_fault.pulse_out_data_stable CDC_u_mem_page_fault.pulse_out_input_pulse_single_cycle CDC_u_mem_page_fault.pulse_out_output_pulse_single_cycle CDC_u_mem_page_fault.pulse_out_pulse_toggle_circuit CDC_u_mem_page_fault.pulse_out_data_stable CDC_u_instr_permission_fault.sync_out_data_stable CDC_u_read_permission_fault.sync_out_data_stable CDC_u_write_permission_fault.sync_out_data_stable
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 18. METASTABILITY ANALYSIS
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -metastability -inject
+[<embedded>] % 
+[<embedded>] % 
+[<embedded>] % # ==========================================================
+[<embedded>] % # 19. RESET CDC CHECK
+[<embedded>] % # ==========================================================
+[<embedded>] % 
+[<embedded>] % check_cdc -reset -find
+INFO (IRS026): Computing reset analysis for expressions.
+INFO (IRS027): Finished computing reset analysis for expressions.
+INFO (ICDC019): 00:00:02 Collecting reset definitions (step 1 of 1).
+INFO (ICDC019): 00:00:02 Finding user defined reset synchronizers (step 1 of 1).
+INFO (ICDC019): 00:00:02 Finding classic reset synchronizers (step 1 of 1).
+INFO (ICDC019): 00:00:02 Finding direct reset synchronizers (step 1 of 1).
+INFO (ICDC019): 00:00:02 Collecting reset promises (step 1 of 1).
+INFO (ICDC019): 00:00:02 Finding reset paths (step 1 of 1).
+INFO (ICDC019): 00:00:02 Finding RDC pairs (step 1 of 1).
+INFO (ICDC019): 00:00:02 Verifying Reset Ordering (step 1 of 1).
+INFO (ICDC019): 00:00:02 Detecting reset violations (step 1 of 1).
+INFO (ICDC019): 00:00:02 Creating auto waivers (step 1 of 1).
+CDC Reset Schemes Found: 0
+0

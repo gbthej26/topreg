@@ -1,0 +1,56 @@
+2026-08-12 00:00:49.911570 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.911798 (90806) main____ INFO    JasperGold version info
+2026-08-12 00:00:49.911837 (90806) main____ INFO      tool      : JasperGold 2019.12
+2026-08-12 00:00:49.911871 (90806) main____ INFO      version   : 2019.12p002 64 bits
+2026-08-12 00:00:49.911891 (90806) main____ INFO      build date: 2020.02.27 18:30:54 PST
+2026-08-12 00:00:49.911907 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.911920 (90806) main____ INFO    Runtime info:
+2026-08-12 00:00:49.911938 (90806) main____ INFO      platform  : Linux 3.10.0-1160.66.1.el7.x86_64 x86_64
+2026-08-12 00:00:49.911963 (90806) main____ INFO      hostname  : compute-srv4.eda.atme.in
+2026-08-12 00:00:49.911979 (90806) main____ INFO      pid       : 90806
+2026-08-12 00:00:49.911995 (90806) main____ INFO      arguments : '-style' 'windows' '-cdc' 'clk_rst.tcl'
+2026-08-12 00:00:49.912021 (90806) main____ INFO      locale    : ISO-8859-1
+2026-08-12 00:00:49.912045 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.912059 (90806) main____ INFO    System resource limits info:
+2026-08-12 00:00:49.912075 (90806) main____ INFO      virtual memory: unlimited
+2026-08-12 00:00:49.912091 (90806) main____ INFO      cpu time      : unlimited
+2026-08-12 00:00:49.912136 (90806) main____ INFO      stack size    : 8388608 B
+2026-08-12 00:00:49.912160 (90806) main____ INFO      core file size: 0 B
+2026-08-12 00:00:49.912190 (90806) main____ INFO      open files    : 1024
+2026-08-12 00:00:49.912208 (90806) main____ INFO      file size     : unlimited
+2026-08-12 00:00:49.912222 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.912235 (90806) main____ INFO    Memory statistics:
+2026-08-12 00:00:49.912250 (90806) main____ INFO      total physical memory  : 528046164 kB
+2026-08-12 00:00:49.912263 (90806) main____ INFO      free physical memory   : 252615704 kB
+2026-08-12 00:00:49.912276 (90806) main____ INFO      committed address space: 254784792 kB
+2026-08-12 00:00:49.912330 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.912435 (90806) main____ INFO    Important environment variables:
+2026-08-12 00:00:49.912491 (90806) main____ INFO      CDS_LIC_FILE   : '5280@rbcadence2'
+2026-08-12 00:00:49.912543 (90806) main____ INFO      DISPLAY        : ':43'
+2026-08-12 00:00:49.912587 (90806) main____ INFO      EDITOR         : 'gvim'
+2026-08-12 00:00:49.912631 (90806) main____ INFO      LANG           : 'en_US'
+2026-08-12 00:00:49.912667 (90806) main____ INFO      LM_LICENSE_FILE: '5280@rbcadence2'
+2026-08-12 00:00:49.912684 (90806) main____ INFO    ----------------------------------------
+2026-08-12 00:00:49.917587 (90806) lic_core INFO    Initializing license system ...
+2026-08-12 00:00:49.920907 (90806) lic_core INFO    ... license system initialized.
+2026-08-12 00:00:49.924304 (90806) lic__man INFO    Claim 'main' for <ui>.
+2026-08-12 00:00:49.924424 (90806) lic_core INFO    (1) checking out 'jasper_interactive' ...
+2026-08-12 00:00:49.949623 (90806) lic_core INFO    ... (1) checkout succeeded
+2026-08-12 00:00:49.949801 (90806) lic__man INFO    Claim 'cdc' for <ui>.
+2026-08-12 00:00:49.949870 (90806) lic_core INFO    (2) checking out 'jasper_cdc' ...
+2026-08-12 00:00:49.956407 (90806) lic_core INFO    ... (2) checkout failed (error: -5) ("FLEXnet ERROR(-5, 0, 0): No such feature exists.")
+2026-08-12 00:00:49.956466 (90806) lic_core INFO    (3) checking out 'jasper_dao' ...
+2026-08-12 00:00:49.976140 (90806) lic_core INFO    ... (3) checkout succeeded
+2026-08-12 00:00:49.977278 (90806) main____ INFO    Tool inactivity delay is 480000 ms.
+2026-08-12 00:00:51.022847 (90806) lic__man INFO    Claim 'cdc' for <ui>.
+2026-08-12 00:00:51.836645 (90806) lic__man INFO    Unclaim 'cdc' for <ui>.
+2026-08-12 00:00:51.836744 (90806) lic__man INFO    Claim 'cdc' for <ui>.
+2026-08-12 00:00:51.843038 (90806) session_ INFO    Starting analysis session with session id 'session_0' (launcher: <local>) ...
+2026-08-12 00:00:51.846167 (90806) session_ INFO    Analysis session with session id 'session_0' started (pid: 90827)
+2026-08-12 00:00:53.805702 (90806) session_ INFO    Analysis session 'session_0' connected to the console (host: 127.0.0.1:47194)
+2026-08-12 00:00:55.337686 (90806) lic__man INFO    Unclaim everything for 'session_0'.
+2026-08-12 00:00:56.082037 (90806) lic__man INFO    Unclaim everything for 'session_0'.
+2026-08-12 00:00:56.338384 (90806) lic__man INFO    Claim 'cdc' for 'session_0'.
+2026-08-12 00:00:59.151478 (90806) main____ INFO    About to exit: requested from GUI
+2026-08-12 00:01:00.454059 (90806) session_ INFO    Analysis session 'session_0' disconnected.
+2026-08-12 00:01:00.469868 (90806) main____ INFO    Exiting with status 0.

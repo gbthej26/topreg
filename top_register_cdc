@@ -1,0 +1,260 @@
+module top_register_cdc (
+
+    input  logic        sys_clk,
+    input  logic        pclk,
+    input  logic        presetn,
+
+    //==========================================================
+    // APB
+    //==========================================================
+
+    input  logic [7:0]  paddr,
+    input  logic        psel,
+    input  logic        penable,
+    input  logic        pwrite,
+    input  logic [31:0] pwdata,
+
+    output logic [31:0] prdata,
+    output logic        pready,
+    output logic        pslverr,
+
+    //==========================================================
+    // PCLK configuration outputs
+    //==========================================================
+
+    output logic        pre_fetch_en,
+    output logic        mmu_timeout_enable,
+
+    //==========================================================
+    // SYS_CLK DOMAIN INPUTS
+    //==========================================================
+
+    input  logic        ptw_timeout_event,
+
+    input  logic        instr_page_fault,
+    input  logic        mem_page_fault,
+
+    input  logic        instr_permission_fault,
+    input  logic        read_permission_fault,
+    input  logic        write_permission_fault,
+
+    input  logic        mem_addr_decode_error,
+    input  logic        mem_addr_read_slverr,
+    input  logic        mem_addr_write_slverr,
+
+    input  logic        instr_mem_addr_decode_error,
+
+    input  logic [31:0] addr_error,
+    input  logic [31:0] captured_instr_error_pc
+);
+
+
+    //==========================================================
+    // SYNCHRONIZED SIGNALS
+    //==========================================================
+
+    logic ptw_timeout_event_sync;
+
+    logic instr_page_fault_sync;
+    logic mem_page_fault_sync;
+
+    logic instr_permission_fault_sync;
+    logic read_permission_fault_sync;
+    logic write_permission_fault_sync;
+
+    logic mem_addr_decode_error_sync;
+    logic mem_addr_read_slverr_sync;
+    logic mem_addr_write_slverr_sync;
+
+    logic instr_mem_addr_decode_error_sync;
+
+    logic [31:0] addr_error_sync;
+    logic [31:0] captured_instr_error_pc_sync;
+
+
+    //==========================================================
+    // PULSE CDC
+    //==========================================================
+
+    cdc_pulse_sync u_ptw_timeout_event (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (ptw_timeout_event),
+        .pulse_out (ptw_timeout_event_sync)
+    );
+
+
+    cdc_pulse_sync u_instr_page_fault (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (instr_page_fault),
+        .pulse_out (instr_page_fault_sync)
+    );
+
+
+    cdc_pulse_sync u_mem_page_fault (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (mem_page_fault),
+        .pulse_out (mem_page_fault_sync)
+    );
+
+
+    //==========================================================
+    // LEVEL CDC
+    //==========================================================
+
+    cdc_ndff u_instr_permission_fault (
+        .clk_dst  (pclk),
+        .rst_n    (presetn),
+        .async_in (instr_permission_fault),
+        .sync_out (instr_permission_fault_sync)
+    );
+
+
+    cdc_ndff u_read_permission_fault (
+        .clk_dst  (pclk),
+        .rst_n    (presetn),
+        .async_in (read_permission_fault),
+        .sync_out (read_permission_fault_sync)
+    );
+
+
+    cdc_ndff u_write_permission_fault (
+        .clk_dst  (pclk),
+        .rst_n    (presetn),
+        .async_in (write_permission_fault),
+        .sync_out (write_permission_fault_sync)
+    );
+
+
+    //==========================================================
+    // AXI ERROR PULSE CDC
+    //==========================================================
+
+    cdc_pulse_sync u_mem_addr_decode_error (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (mem_addr_decode_error),
+        .pulse_out (mem_addr_decode_error_sync)
+    );
+
+
+    cdc_pulse_sync u_mem_addr_read_slverr (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (mem_addr_read_slverr),
+        .pulse_out (mem_addr_read_slverr_sync)
+    );
+
+
+    cdc_pulse_sync u_mem_addr_write_slverr (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (mem_addr_write_slverr),
+        .pulse_out (mem_addr_write_slverr_sync)
+    );
+
+
+    cdc_pulse_sync u_instr_mem_addr_decode_error (
+        .src_clk   (sys_clk),
+        .dst_clk   (pclk),
+        .rst_n     (presetn),
+        .pulse_in  (instr_mem_addr_decode_error),
+        .pulse_out (instr_mem_addr_decode_error_sync)
+    );
+
+
+    //==========================================================
+    // 32-BIT DATA CDC
+    //==========================================================
+
+    cdc_bus #(
+        .WIDTH(32)
+    ) u_addr_error (
+        .clk_dst   (pclk),
+        .rst_n     (presetn),
+        .valid_sync(mem_addr_decode_error_sync),
+        .bus_async (addr_error),
+        .bus_sync  (addr_error_sync)
+    );
+
+
+    cdc_bus #(
+        .WIDTH(32)
+    ) u_instr_error_pc (
+        .clk_dst   (pclk),
+        .rst_n     (presetn),
+        .valid_sync(instr_mem_addr_decode_error_sync),
+        .bus_async (captured_instr_error_pc),
+        .bus_sync  (captured_instr_error_pc_sync)
+    );
+
+
+    //==========================================================
+    // TOP REGISTER
+    //==========================================================
+
+    top_register u_top_register (
+
+        .pclk    (pclk),
+        .presetn (presetn),
+
+        .paddr   (paddr),
+        .psel    (psel),
+        .penable (penable),
+        .pwrite  (pwrite),
+        .pwdata  (pwdata),
+
+        .prdata  (prdata),
+        .pready  (pready),
+        .pslverr (pslverr),
+
+        // PCLK configuration outputs
+        .pre_fetch_en       (pre_fetch_en),
+        .mmu_timeout_enable (mmu_timeout_enable),
+
+        // Synchronized pulse signals
+        .ptw_timeout_event  (ptw_timeout_event_sync),
+        .instr_page_fault   (instr_page_fault_sync),
+        .mem_page_fault     (mem_page_fault_sync),
+
+        // Synchronized level signals
+        .instr_permission_fault (instr_permission_fault_sync),
+        .read_permission_fault  (read_permission_fault_sync),
+        .write_permission_fault (write_permission_fault_sync),
+
+        // Synchronized AXI errors
+        .mem_addr_decode_error (
+            mem_addr_decode_error_sync
+        ),
+
+        .mem_addr_read_slverr (
+            mem_addr_read_slverr_sync
+        ),
+
+        .mem_addr_write_slverr (
+            mem_addr_write_slverr_sync
+        ),
+
+        .instr_mem_addr_decode_error (
+            instr_mem_addr_decode_error_sync
+        ),
+
+        // Synchronized data
+        .addr_error (
+            addr_error_sync
+        ),
+
+        .captured_instr_error_pc (
+            captured_instr_error_pc_sync
+        )
+    );
+
+endmodule
